@@ -24,7 +24,7 @@ form.addEventListener("submit", async (event) => {
 
     try {
 
-        const response = await fetch("/api/uploads/", {
+        const response = await fetch("api/uploads/", {
             method: "POST", body: formData
         });
 
