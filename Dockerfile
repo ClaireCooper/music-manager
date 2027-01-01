@@ -1,28 +1,22 @@
-
 FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim
 
 WORKDIR /app
 
-# Configure uv
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
 
-# Copy dependency definitions first for better caching
+# Install dependencies first, so Docker can cache this layer.
 COPY pyproject.toml uv.lock ./
-
-# Install production dependencies
 RUN uv sync --frozen --no-dev --no-install-project
 
-# Copy application code
+# Copy the application and install the project.
 COPY app ./app
-
-# Install the project itself
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
-ENV INCOMING_DIR=/music/incoming
+ENV INCOMING_DIR=/srv/incoming
 
-RUN mkdir -p /music/incoming
+RUN mkdir -p /srv/incoming
 
 EXPOSE 8000
 

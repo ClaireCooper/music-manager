@@ -1,2 +1,11 @@
 services:
-  
+  music-manager:
+    build: .
+    container_name: music-manager
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      INCOMING_DIR: /srv/incoming
+    volumes:
+      - ./srv/incoming:/srv/incoming
