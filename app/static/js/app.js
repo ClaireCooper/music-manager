@@ -7,10 +7,10 @@ form.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    const file = fileInput.files[0];
+    const files = fileInput.files;
 
-    if (!file) {
-        status.textContent = "Please select a file.";
+    if (!files) {
+        status.textContent = "Please select files.";
         return;
     }
 
@@ -18,7 +18,9 @@ form.addEventListener("submit", async (event) => {
 
     const formData = new FormData();
 
-    formData.append("file", file);
+    for (var x = 0; x < files.length; x++) {
+        formData.append("files", files[x]);
+    }
 
     try {
 
@@ -32,8 +34,10 @@ form.addEventListener("submit", async (event) => {
         }
 
         const result = await response.json();
+        const filenames = result.map(resp => resp.filename).join("\n");
 
-        status.textContent = `Successfully uploaded ${result.filename}`;
+        status.style.whiteSpace = 'pre-line';
+        status.textContent = `Successfully uploaded:\n${filenames}`;
 
         fileInput.value = "";
 

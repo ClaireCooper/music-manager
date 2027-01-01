@@ -9,22 +9,25 @@ router = APIRouter(
 
 
 @router.post("/")
-async def upload_file(file: UploadFile):
-    try:
-        filename, size = await save_file(file)
+async def upload_files(files: list[UploadFile]):
+    responses = []
+    for file in files:
+        try:
+            filename, size = await save_file(file)
 
-        return {
-            "filename": file.filename,
-            "stored_as": filename,
-            "size": size,
-            "status": "uploaded",
-        }
+            responses.append({
+                "filename": file.filename,
+                "stored_as": filename,
+                "size": size,
+                "status": "uploaded",
+            })
 
-    except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=str(error),
-        )
+        except ValueError as error:
+            raise HTTPException(
+                status_code=400,
+                detail=str(error),
+            )
 
-    finally:
-        await file.close()
+        finally:
+            await file.close()
+    return responses
