@@ -286,7 +286,7 @@ wheels = [
 [[package]]
 name = "music-manager"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "jinja2" },

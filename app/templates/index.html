@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Family Music Library</title>
+
+    <link
+            rel="stylesheet"
+            href="{{ url_for('static', path='/css/styles.css') }}"
+    >
+</head>
+<body>
+<main>
+    <h1>Family Music Library</h1>
+
+    <p>Upload music to the shared library.</p>
+
+    <form id="upload-form">
+
+        <label for="file-input">
+            Choose a music file
+        </label>
+
+        <input
+            type="file"
+            id="file-input"
+            accept="audio/*"
+            required
+        >
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
+
+    <p id="upload-status"></p>
+</main>
+<script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>

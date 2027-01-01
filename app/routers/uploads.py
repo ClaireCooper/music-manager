@@ -1,0 +1,30 @@
+from fastapi import APIRouter, UploadFile, HTTPException
+
+from app.services.file_storage import save_file
+
+router = APIRouter(
+    prefix="/api/uploads",
+    tags=["uploads"],
+)
+
+
+@router.post("/")
+async def upload_file(file: UploadFile):
+    try:
+        filename, size = await save_file(file)
+
+        return {
+            "filename": file.filename,
+            "stored_as": filename,
+            "size": size,
+            "status": "uploaded",
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        )
+
+    finally:
+        await file.close()
