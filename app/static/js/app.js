@@ -1,7 +1,10 @@
 const form = document.getElementById("upload-form");
 const fileInput = document.getElementById("file-input");
 const status = document.getElementById("upload-status");
-
+const appRoot = document
+    .querySelector('meta[name="app-root"]')
+    .content
+    .replace(/\/$/, "");
 
 form.addEventListener("submit", async (event) => {
 
@@ -24,7 +27,7 @@ form.addEventListener("submit", async (event) => {
 
     try {
 
-        const response = await fetch("api/uploads/", {
+        const response = await fetch(`${appRoot}/api/uploads/`, {
             method: "POST", body: formData
         });
 
