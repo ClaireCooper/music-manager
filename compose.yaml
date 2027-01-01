@@ -8,4 +8,4 @@ services:
     environment:
       INCOMING_DIR: /srv/incoming
     volumes:
-      - ./srv/incoming:/srv/incoming
+      - /srv/incoming:/srv/incoming
